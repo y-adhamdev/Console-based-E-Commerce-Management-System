@@ -21,15 +21,12 @@ class Product
 
     internal void IncreaseStock(int amount)
     {
-        if(amount <= 0)
-        {
-            throw new InvalidOperationException("Insufficient stock!");
-        }
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
         StockQuantity += amount;
     }
     internal void DecreaseStock(int amount)
     {
-         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
         if (amount > StockQuantity)
             throw new InvalidOperationException("Insufficient stock!");
 
