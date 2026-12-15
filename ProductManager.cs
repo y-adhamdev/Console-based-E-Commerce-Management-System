@@ -42,7 +42,7 @@ class ProductManager
 
     public List<Product> SearchProducts(string keyword)
     {
-        List<Product> result = _products.FindAll(p => p.Name.Contains(keyword, StringComparison.InvariantCultureIgnoreCase));
+        List<Product> result = _products.FindAll(p => p.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase));
         return result;
     }
     public bool IncreaseStock(int id, int quantity)
