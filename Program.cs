@@ -29,11 +29,19 @@ class Program
                 new User(2, "Vali", "vali@gmail.com", "+998 55 555 55 56"),
                 new User(3, "Hasan", "hasan@gmail.com", "+998 55 555 55 57")
                 ];
-            foreach(User user in users)
-            {
-                userManager.AddUser(user);
-                // user.DisplayInfo();
-            }
+
+            
+
+
+
+// ==============================================================
+
+
+            // foreach(User user in users)
+            // {
+            //     userManager.AddUser(user);
+            //     // user.DisplayInfo();
+            // }
 
             // System.Console.WriteLine("=================");
             // userManager.GetUserById(1)!.DisplayInfo();
@@ -59,7 +67,7 @@ class Program
             // System.Console.WriteLine(productManager.SearchProducts("lENovo").Count);
 
 
-
+// ==============================================================
 
             // List<Product> result = productManager.GetAllProducts();
             // foreach(Product product in result)

@@ -45,6 +45,7 @@ class ProductManager
         List<Product> result = _products.FindAll(p => p.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase));
         return result;
     }
+    
     public bool IncreaseStock(int id, int quantity)
     {
         Product? product = _products.Find(p => p.Id == id);
