@@ -1,6 +1,3 @@
-using System.Collections.Concurrent;
-using System.Collections.Specialized;
-using System.ComponentModel.DataAnnotations;
 
 abstract class Payment
 {
@@ -66,15 +63,17 @@ class CardPayment:Payment, IPaymentMethod
         
         if (string.IsNullOrWhiteSpace(cardNumber))
         {
-            throw new ArgumentException("Card number cannot be empty!");
+            throw new ArgumentException("Card number cannot be empty!", nameof(cardNumber));
         }
-
-        if(!cardNumber.All(char.IsDigit) || cardNumber.Length != 16)
+        cardHolderName = cardNumber.Trim();
+        
+        bool isValid = (cardNumber.All(char.IsDigit) && cardNumber.Length == 16);
+        if(!isValid)
         {
-            throw new ArgumentException("Card must be 16 digits!");
+            throw new ArgumentException("Card must be 16 digits!", nameof(cardNumber));
         }
         CardHolderName = cardHolderName.Trim();
-        CardNumber = cardNumber.Trim();
+        CardNumber = cardNumber;
     }
 
     protected override bool ProcessPayment()

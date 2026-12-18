@@ -16,7 +16,6 @@ class Product
         Console.WriteLine($"Description: {Description}");
         Console.WriteLine($"Stock: {StockQuantity}");
         Console.WriteLine($"Category: {Category}");
-
     }
 
     internal void IncreaseStock(int amount)
