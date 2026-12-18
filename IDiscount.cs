@@ -1,0 +1,4 @@
+interface IDiscount
+{
+   decimal CalculateDiscount();
+}

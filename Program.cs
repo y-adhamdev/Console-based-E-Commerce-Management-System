@@ -3,6 +3,9 @@ using ECommers.ProductManagement;
 using ECommers.User;
 using ECommers.UserManage;
 using ECommers.ShoppingCard;
+using ECommers.Payment;
+using ECommers.Discount;
+
 class Program
 {
     static void Main()
@@ -28,7 +31,31 @@ class Program
             shoppingCart.AddToCart(product3, 2);
             shoppingCart.AddToCart(product2, 1);
 
+            // IPaymentMethod pay1 = new CashPayment(1, 100_000, 100_000);
+            // System.Console.WriteLine(pay1.Pay());
+            // System.Console.WriteLine(pay1.GetPaymentDetails());
+            // System.Console.WriteLine(pay1.Pay());
+            // System.Console.WriteLine(pay1.GetPaymentDetails());
 
+            
+
+            // IPaymentMethod pay2 = new CardPayment(2, 10_000, " 1224565789832412 ","Aliyev Vali");
+            // System.Console.WriteLine(pay2.Pay());
+            // System.Console.WriteLine(pay2.GetPaymentDetails());
+            // System.Console.WriteLine(pay2.Pay());
+            // System.Console.WriteLine(pay2.GetPaymentDetails());
+            
+            // Discount - test
+
+            var calculator = new DiscountCalculator();
+
+            IDiscount regular = new RegularDiscount(100_000m);
+            IDiscount premium = new PremiumDiscount(100_000m);
+            IDiscount vip = new VIPDiscount(100_000m);
+
+            Console.WriteLine($"Result: {calculator.Calculate(regular)}");
+            Console.WriteLine(calculator.Calculate(premium));
+            Console.WriteLine(calculator.Calculate(vip));
 
 
 

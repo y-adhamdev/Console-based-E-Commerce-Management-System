@@ -1,4 +1,4 @@
-
+namespace ECommers.Payment;
 abstract class Payment
 {
     public int  Id {get; private set;}
@@ -13,9 +13,9 @@ abstract class Payment
         Id = id;
         Amount = amount;
     }
-
     protected abstract bool ProcessPayment();
 }
+
 
 class CashPayment:Payment, IPaymentMethod
 {
@@ -28,13 +28,14 @@ class CashPayment:Payment, IPaymentMethod
         CashReceived = cashReceived;
     }
 
-    protected override bool ProcessPayment()
+   protected override bool ProcessPayment()
     {
-        if(CashReceived >= Amount && !IsSuccessful)
+    if(!IsSuccessful && CashReceived >= Amount)
         {
             IsSuccessful = true;
-            return IsSuccessful;            
+            return true;
         }
+        IsSuccessful = false;
         return false;
     }
 
@@ -65,9 +66,9 @@ class CardPayment:Payment, IPaymentMethod
         {
             throw new ArgumentException("Card number cannot be empty!", nameof(cardNumber));
         }
-        cardHolderName = cardNumber.Trim();
+        cardNumber = cardNumber.Trim();
         
-        bool isValid = (cardNumber.All(char.IsDigit) && cardNumber.Length == 16);
+        bool isValid = (cardNumber.Length == 16 && cardNumber.All(char.IsDigit));
         if(!isValid)
         {
             throw new ArgumentException("Card must be 16 digits!", nameof(cardNumber));
@@ -81,8 +82,9 @@ class CardPayment:Payment, IPaymentMethod
         if (!IsSuccessful)
         {
             IsSuccessful = true;
-            return IsSuccessful;
+            return true;
         }
+        IsSuccessful = false;
         return false;
     }
     public bool Pay()
